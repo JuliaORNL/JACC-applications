@@ -75,7 +75,7 @@ end
   iterations::UInt = DefaultInterations
   wgsize::UInt = DefaultWGSize
   ppwi::UInt = DefaultPPWI
-  deck::String = "src/data/bm1" #The directory containing the input data files for the simulation.
+  deck::String = "data/bm1" #The directory containing the input data files for the simulation.
 end
 
 struct Deck
