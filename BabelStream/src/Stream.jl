@@ -302,8 +302,6 @@ function main()
   init::Tuple{type,type,type} = DefaultInit
   scalar::type = DefaultScalar
 
-  GC.enable(false)
-
   (data, context) = make_stream(config.arraysize, scalar, device, config.csv)
   # println("Type of data.a in main (after make_stream): ", typeof(data.a))
   tInit = run_init_arrays!(data, context, init)
@@ -341,7 +339,6 @@ function main()
   else
     error("Bad benchmark $(benchmark)")
   end
-  GC.enable(true)
 
   if !valid
     exit(1)
