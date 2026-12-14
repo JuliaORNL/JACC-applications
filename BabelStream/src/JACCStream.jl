@@ -145,19 +145,10 @@ function triad!(data::JACCData{T}, _) where {T}
 end
 
 function dot(data::JACCData{T}, _) where {T}
-    function kernel(i, a::AbstractArray{T}, b::AbstractArray{T}, summation::AbstractArray{T})
-        # @inbounds c[i] = a[i] * b[i]
-        @inbounds summation[i] = a[i] * b[i]
-        return
+    function kernel(i, a::AbstractArray{T}, b::AbstractArray{T})
+        @inbounds a[i] * b[i]
     end
-
-    function reduce(i, summation::AbstractArray{T})
-        summation[i]
-    end
-    summation = JACCArray{T}(undef, data.size)
-    JACC.parallel_for(data.size, kernel, data.a, data.b, summation)
-    
-    return JACC.parallel_reduce(data.size, reduce, summation)
+    return JACC.parallel_reduce(data.size, kernel, data.a, data.b; type = T)
 end
 
 function read_data(data::JACCData{T}, _)::VectorData{T} where {T}
